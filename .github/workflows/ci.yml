@@ -1,46 +1,27 @@
-name: CI GeekStore
+name: CI
 
-on:
-  push:
-  pull_request:
+on: [push]
 
 jobs:
-
   test:
-
     runs-on: ubuntu-latest
 
     steps:
-
-      - name: Checkout
+      - name: Baixar código
         uses: actions/checkout@v3
 
       - name: Configurar Python
         uses: actions/setup-python@v4
-
         with:
           python-version: "3.10"
 
       - name: Instalar dependências
-
-        run: |
-
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Instalar Google Chrome
-
-        uses: browser-actions/setup-chrome@latest
+        run: pip install -r requirements.txt
 
       - name: Iniciar aplicação
-
         run: |
-
-          python app.py &
+          PYTHONPATH=. python app.py &
           sleep 5
 
       - name: Rodar testes
-
-        run: |
-
-          pytest --cov=. --cov-fail-under=90
+        run: PYTHONPATH=. pytest --cov=. --cov-fail-under=90
